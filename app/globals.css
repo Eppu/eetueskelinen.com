@@ -182,3 +182,79 @@ span.email b {
     animation: none;
   }
 }
+
+/* Some emoji on the about page do things. A little wiggle is the only hint. */
+@keyframes easter-egg-wiggle {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(-14deg);
+  }
+  75% {
+    transform: rotate(14deg);
+  }
+}
+
+/* Touch screens have no hover, so there they wiggle briefly every now and then instead. */
+@keyframes easter-egg-wiggle-idle {
+  0%,
+  94%,
+  100% {
+    transform: rotate(0);
+  }
+  95.5%,
+  98.5% {
+    transform: rotate(-14deg);
+  }
+  97% {
+    transform: rotate(14deg);
+  }
+}
+
+@keyframes engine-shake {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(0.03em, -0.04em) rotate(1deg);
+  }
+  50% {
+    transform: translate(-0.03em, 0.01em);
+  }
+  75% {
+    transform: translate(0.02em, 0.03em) rotate(-1deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .easter-egg:hover {
+    animation: easter-egg-wiggle 250ms ease-in-out 2;
+  }
+
+  @media (hover: none) {
+    .easter-egg,
+    .easter-egg:hover {
+      animation: easter-egg-wiggle-idle 8s linear infinite;
+    }
+
+    /* Take turns rather than wiggling in unison. */
+    .easter-egg[data-engine] {
+      animation-delay: -4s;
+    }
+  }
+
+  .easter-egg[data-engine="idling"] {
+    animation: engine-shake 160ms linear infinite;
+  }
+
+  .easter-egg[data-engine="revving"] {
+    animation: engine-shake 70ms linear infinite;
+  }
+
+  .easter-egg[data-engine="riding"] {
+    animation: none;
+  }
+}

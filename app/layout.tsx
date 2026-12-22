@@ -9,6 +9,7 @@ import { MAIN_CONTENT_ID } from "./utils/constants";
 import SkipToContentLink from "./components/SkipToContentLink";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import ConsoleGreeting from "./components/ConsoleGreeting";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://eetueskelinen.com"),
@@ -60,6 +61,7 @@ export default function RootLayout({
           <Footer />
         </div>
         <Analytics />
+        <ConsoleGreeting />
       </body>
     </html>
   );
