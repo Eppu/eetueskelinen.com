@@ -21,6 +21,6 @@ export async function getViewCount(slug: string) {
     return [];
   }
   noStore();
-  let { rows } = await sql`SELECT count FROM views WHERE slug = ${slug}`;
+  const { rows } = await sql`SELECT count FROM views WHERE slug = ${slug}`;
   return rows[0]?.count || 0;
 }

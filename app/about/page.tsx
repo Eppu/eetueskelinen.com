@@ -5,7 +5,6 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import Image1 from "@/public/images/eetu1.jpg";
 import Image2 from "@/public/images/eetu2.jpg";
-import FrostedImage from "../components/FrostedImage";
 import CopyEmail from "../components/CopyEmail";
 
 export const metadata: Metadata = {

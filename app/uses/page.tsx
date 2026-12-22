@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Title from "../components/Title";
 import ExternalLink from "../components/ExternalLink";
-import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Uses",

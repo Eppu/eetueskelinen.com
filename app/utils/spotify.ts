@@ -108,13 +108,23 @@ const fetchJson = async (url: string, access_token: string, label: string) => {
   return response.json();
 };
 
+// The parts of a Spotify track or podcast episode that are read here. Nothing is guaranteed to be there.
+type SpotifyItem = {
+  name?: string | null;
+  artists?: ({ name?: string | null } | null)[] | null;
+  album?: { name?: string | null; images?: { url?: string | null }[] | null } | null;
+  show?: { name?: string | null } | null;
+  images?: { url?: string | null }[] | null;
+  external_urls?: { spotify?: string | null } | null;
+};
+
 // Podcast episodes carry a `show` where tracks carry `artists`, and either can come
 // back as null, so normalise before the UI reaches for `artists[0]`.
-const toTrack = (item: any): Track | null => {
+const toTrack = (item: SpotifyItem | null | undefined): Track | null => {
   if (!item?.name) return null;
 
   const artists: string[] = Array.isArray(item.artists)
-    ? item.artists.map((artist: any) => artist?.name).filter(Boolean)
+    ? item.artists.map((artist) => artist?.name).filter((name): name is string => Boolean(name))
     : item.show?.name
       ? [item.show.name]
       : [];

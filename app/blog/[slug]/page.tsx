@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { formatDateToString, getBlogPosts } from "@/app/utils/blog";
 import { notFound } from "next/navigation";
-import { dmSans, playfairDisplay } from "@/app/utils/fonts";
-import { unstable_noStore as noStore } from "next/cache";
+import { playfairDisplay } from "@/app/utils/fonts";
 import { incrementViews, getViewCount } from "@/app/db/actions";
 import { cache } from "react";
 
@@ -20,7 +19,7 @@ export async function generateMetadata(props): Promise<Metadata | undefined> {
     return notFound();
   }
 
-  let { title, publishedAt, updatedAt, summary } = post.metadata;
+  const { title, publishedAt, updatedAt, summary } = post.metadata;
 
   return {
     title,
@@ -38,13 +37,13 @@ export async function generateMetadata(props): Promise<Metadata | undefined> {
 // Using SSR instead of SSG for this, since I might add dynamic content in the future
 export default async function Blog(props) {
   const params = await props.params;
-  let post = getBlogPosts().find((post) => post.slug === params.slug);
+  const post = getBlogPosts().find((post) => post.slug === params.slug);
 
   if (!post || process.env.BLOG_ENABLED !== "true") {
     return notFound();
   }
 
-  let incrementViewCount = cache(incrementViews);
+  const incrementViewCount = cache(incrementViews);
   incrementViewCount(post.slug);
 
   // Slug is validated against the files in content/ above, so this only resolves known posts

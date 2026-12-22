@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import Title from "../components/Title";
 import BlogGrid from "../components/BlogGrid";
 import { notFound } from "next/navigation";
-import FrostedImage from "../components/FrostedImage";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -15,7 +14,7 @@ export default function BlogPage() {
     return notFound();
   }
 
-  let posts = getBlogPosts();
+  const posts = getBlogPosts();
 
   return (
     <section className="flex flex-col md:py-16 max-w-7xl">
