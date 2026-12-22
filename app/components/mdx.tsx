@@ -17,7 +17,7 @@ function NextImage(props) {
 }
 
 function createHeading(level) {
-  return ({ children }) => {
+  const Heading = ({ children }) => {
     const slug = slugify(children);
     return React.createElement(
       `h${level}`,
@@ -35,6 +35,9 @@ function createHeading(level) {
       children
     );
   };
+  Heading.displayName = `Heading${level}`;
+
+  return Heading;
 }
 
 export const components: MDXComponents = {

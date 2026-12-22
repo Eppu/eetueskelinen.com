@@ -54,7 +54,8 @@ export function useLiveNowPlaying(initial: PublicNowPlaying, { shouldAnimate }: 
   }, [shouldAnimate]);
 
   // Seeded as "just fetched", because the initial state was rendered on the server.
-  const lastAttemptAt = useRef(Date.now());
+  const [mountedAt] = useState(() => Date.now());
+  const lastAttemptAt = useRef(mountedAt);
   const inFlight = useRef(false);
   const transitionTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
   const latestData = useRef(initial);
