@@ -8,7 +8,7 @@ import BigQuote from "./mdx/BigQuote";
 
 function Code({ children, ...props }) {
   // highlight wants to add a sh__token--string to the end of each line on Windows. It causes duplicate line breaks on local envs, but is not a problem in production.
-  let codeHTML = highlight(children);
+  const codeHTML = highlight(children);
   return <code dangerouslySetInnerHTML={{ __html: codeHTML }} {...props} />;
 }
 
@@ -18,7 +18,7 @@ function NextImage(props) {
 
 function createHeading(level) {
   return ({ children }) => {
-    let slug = slugify(children);
+    const slug = slugify(children);
     return React.createElement(
       `h${level}`,
       {
