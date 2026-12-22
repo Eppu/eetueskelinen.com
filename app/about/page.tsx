@@ -1,35 +1,17 @@
 import { playfairDisplay } from "../utils/fonts";
 import Title from "../components/Title";
 import ExternalLink from "../components/ExternalLink";
-import Image from "next/image";
 import type { Metadata } from "next";
-import Image1 from "@/public/images/eetu1.jpg";
-import Image2 from "@/public/images/eetu2.jpg";
 import FrostedImage from "../components/FrostedImage";
 import CopyEmail from "../components/CopyEmail";
+import DrumKit from "../components/DrumKit";
+import Motorcycle from "../components/Motorcycle";
+import RandomPortrait from "../components/RandomPortrait";
 
 export const metadata: Metadata = {
   title: "About",
   description: "Information about Eetu Eskelinen, a software developer and product engineer based in Tampere, Finland.",
 };
-
-const images = [Image1, Image2];
-
-function RandomImage() {
-  const image = images[Math.floor(Math.random() * images.length)];
-
-  return (
-    <Image
-      src={image}
-      priority={true}
-      placeholder="blur"
-      alt="Eetu Eskelinen"
-      width={500}
-      height={100}
-      className="rounded-lg"
-    />
-  );
-}
 
 export default function About() {
   return (
@@ -58,7 +40,7 @@ export default function About() {
         </div>
         <div className="lg:ml-8 lg:max-w-96">
           {/* <img src="/images/eetu2.jpg" alt="Eetu Eskelinen" className="rounded-lg" /> */}
-          <RandomImage />
+          <RandomPortrait />
         </div>
       </div>
       <div className="grid lg:grid-cols-[5fr_3fr] items-center">
@@ -81,8 +63,8 @@ export default function About() {
 
           {/* <FrostedImage src="/images/eetueskelinen-full.jpg" alt="Eetu Eskelinen" text="Eetu Eskelinen" /> */}
           <p>
-            In my life outside of work, I find joy in making and playing music 🥁, taking photos with film cameras 📸
-            and hitting the open road on my motorcycle 🏍️.
+            In my life outside of work, I find joy in making and playing music <DrumKit />, taking photos with film
+            cameras 📸 and hitting the open road on my motorcycle <Motorcycle />.
           </p>
         </div>
       </div>
